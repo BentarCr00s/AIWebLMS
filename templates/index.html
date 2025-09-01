@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>LMS - Unggah Materi PDF</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f9; color: #333; }
+        .container { max-width: 600px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #444; }
+        .flash { padding: 10px; margin-bottom: 20px; border-radius: 4px; }
+        .flash.error { background-color: #f8d7da; color: #721c24; }
+        .flash.success { background-color: #d4edda; color: #155724; }
+        input[type=file] { margin-bottom: 20px; }
+        input[type=submit] { background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; }
+        input[type=submit]:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Unggah Materi PDF untuk Membuat Kuis</h1>
+        <p>Pilih file PDF untuk dianalisis. Sistem akan mengekstrak kontennya dan secara otomatis membuat satu soal kuis berdasarkan materi tersebut.</p>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="flash">
+              <ul>
+              {% for message in messages %}
+                <li>{{ message }}</li>
+              {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <form method=post enctype=multipart/form-data>
+          <input type=file name=file>
+          <input type=submit value=Unggah>
+        </form>
+    </div>
+</body>
+</html>

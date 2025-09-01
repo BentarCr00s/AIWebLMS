@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Detail Kursus - {{ course.filename }}</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; margin: 40px; background-color: #f8f9fa; color: #212529; }
+        .container { max-width: 900px; margin: auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+        h1, h2 { color: #343a40; border-bottom: 2px solid #dee2e6; padding-bottom: 10px; }
+        .course-info { margin-bottom: 30px; }
+        .start-exam-btn { background-color: #28a745; color: white; padding: 12px 20px; text-decoration: none; border-radius: 5px; font-size: 1.1em; }
+        .start-exam-btn:hover { background-color: #218838; }
+        .question-list { margin-top: 40px; }
+        .question-item { border: 1px solid #eee; padding: 15px; margin-bottom: 10px; border-radius: 5px; }
+        .question-item p { margin: 0 0 10px 0; }
+        a.back-link { display: inline-block; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="course-info">
+            <h1>Kursus: {{ course.filename }}</h1>
+            <p>Materi ini siap untuk diuji. Klik tombol di bawah untuk memulai kuis.</p>
+            <a href="{{ url_for('take_exam', course_id=course.id) }}" class="start-exam-btn">Mulai Ujian</a>
+        </div>
+
+        <div class="question-list">
+            <h2>Daftar Pertanyaan (Untuk Verifikasi)</h2>
+            <p>Berikut adalah pertanyaan yang berhasil dibuat dan disimpan di database untuk kursus ini.</p>
+            {% if course.questions %}
+                {% for question in course.questions %}
+                <div class="question-item">
+                    <p><strong>Pertanyaan:</strong> {{ question.question_text }}</p>
+                    <p><strong>Pilihan:</strong> {{ question.options }}</p>
+                    <p><strong>Jawaban:</strong> {{ question.answer }}</p>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>Tidak ada pertanyaan yang ditemukan untuk kursus ini.</p>
+            {% endif %}
+        </div>
+        <a href="/" class="back-link">Kembali ke Halaman Utama</a>
+    </div>
+</body>
+</html>

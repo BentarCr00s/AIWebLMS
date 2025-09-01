@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Hasil Ujian: {{ course.filename }}</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; margin: 40px; background-color: #f8f9fa; color: #212529; }
+        .container { max-width: 900px; margin: auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+        h1, h2 { color: #343a40; }
+        .score-summary { text-align: center; background-color: #e9ecef; padding: 20px; border-radius: 8px; margin-bottom: 30px; }
+        .score { font-size: 2.5em; font-weight: bold; color: #007bff; }
+        .review-section { margin-top: 30px; }
+        .question-review { margin-bottom: 25px; border: 1px solid #ddd; padding: 15px; border-radius: 5px; }
+        .question-review.correct { border-left: 5px solid #28a745; }
+        .question-review.incorrect { border-left: 5px solid #dc3545; }
+        .question-text { font-weight: 500; font-size: 1.2em; margin-bottom: 15px; }
+        .user-answer { font-style: italic; }
+        .correct-answer { font-weight: bold; color: #28a745; }
+        a { color: #007bff; text-decoration: none; display: inline-block; margin-top: 20px; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hasil Ujian untuk Materi: {{ course.filename }}</h1>
+
+        <div class="score-summary">
+            <h2>Skor Anda</h2>
+            <p class="score">{{ score }} / {{ total }}</p>
+        </div>
+
+        <div class="review-section">
+            <h2>Tinjauan Jawaban</h2>
+            {% for question in questions %}
+            <div class="question-review {% if user_answers[question.id|string] == question.answer %}correct{% else %}incorrect{% endif %}">
+                <p class="question-text">{{ loop.index }}. {{ question.question_text }}</p>
+                <p class="user-answer">Jawaban Anda: {{ user_answers[question.id|string] or "Tidak dijawab" }}</p>
+                <p class="correct-answer">Jawaban Benar: {{ question.answer }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <a href="/">Kembali ke Halaman Utama</a>
+    </div>
+</body>
+</html>
